@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración | D'PAICOOS</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <script>if (sessionStorage.getItem("dpaicoos_role") !== "admin") location.replace("login.html");</script>
+</head>
+
+<body>
+    <aside class="sidebar"><a class="brand" href="../html/index.html">D'<span>PAICOOS</span><small>PANEL
+                ADMINISTRATIVO</small></a>
+        <div class="side-label">GESTIÓN DEL RESTAURANTE</div><a href="#dashboard">▦ Resumen</a><a href="#catalogo">🍔
+            Productos y promociones</a><a href="#editor">✚ Nuevo producto</a><a href="../html/index.html">↗ Ver página
+            pública</a><a href="#" id="logoutSide">⇥ Cerrar sesión</a>
+        <div class="side-foot">Modo demostración · Datos locales</div>
+    </aside>
+    <main class="main">
+        <header class="admin-header">
+            <div>
+                <div class="crumb">D'PAICOOS / Administración</div>
+                <h1 id="dashboard">Panel de administración</h1>
+                <p>Administra platos, promociones, ofertas y combos desde un solo lugar.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="view-btn" href="index.html">Ver sitio web
+                    ↗</a><button class="view-btn" id="logoutTop" type="button">Cerrar sesión</button></div>
+        </header>
+        <div class="notice">ℹ️ <strong>Versión para exposición:</strong> los cambios se guardan en este navegador. El
+            acceso tiene un inicio de sesión demostrativo; no es seguridad real ni una base de datos en línea.</div>
+        <section class="stats">
+            <article><span>Productos totales</span><strong id="statTotal">0</strong><small>Registrados en
+                    catálogo</small></article>
+            <article><span>Platos</span><strong id="statPlatos">0</strong><small>Opciones de la carta</small></article>
+            <article><span>Promos, ofertas y combos</span><strong id="statPromos">0</strong><small>Ofertas
+                    registradas</small></article>
+            <article><span>Visibles en la web</span><strong id="statActive">0</strong><small>Productos
+                    publicados</small></article>
+        </section>
+        <section class="panel" id="catalogo">
+            <div class="panel-heading">
+                <div>
+                    <h2>Catálogo del restaurante</h2>
+                    <p>Edita precios, información y visibilidad de los productos.</p>
+                </div><button class="primary" id="newBtn">+ Agregar producto</button>
+            </div>
+            <div class="toolbar"><input id="search" placeholder="🔎 Buscar por nombre..."
+                    aria-label="Buscar productos"><select id="typeFilter">
+                    <option value="Todos">Todos los tipos</option>
+                    <option value="plato">Platos</option>
+                    <option value="promo">Promociones</option>
+                    <option value="oferta">Ofertas</option>
+                    <option value="combo">Combos</option>
+                </select></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Tipo</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+            <p id="empty" class="empty" hidden>No se encontraron productos.</p>
+        </section>
+        <section class="panel editor" id="editor">
+            <div class="panel-heading">
+                <div>
+                    <h2 id="formTitle">Agregar nuevo producto</h2>
+                    <p>Completa los campos para publicar el producto en la web.</p>
+                </div><button class="secondary" id="cancelBtn" type="button">Limpiar formulario</button>
+            </div>
+            <form id="productForm"><input type="hidden" id="editId">
+                <div class="form-grid"><label>Nombre del producto *<input id="name" required maxlength="80"
+                            placeholder="Ej.: Hamburguesa BBQ"></label><label>Tipo de publicación *<select id="type"
+                            required>
+                            <option value="plato">Plato nuevo</option>
+                            <option value="promo">Promoción</option>
+                            <option value="oferta">Oferta</option>
+                            <option value="combo">Combo</option>
+                        </select></label><label>Categoría *<select id="category">
+                            <option>Hamburguesas</option>
+                            <option>Pizzas</option>
+                            <option>Criollos</option>
+                            <option>Snacks</option>
+                            <option>Combos</option>
+                            <option>Otros</option>
+                        </select></label><label>Precio en soles (S/) *<input id="price" type="number" required
+                            min="0.01" max="99999" step="0.01" placeholder="18.00"></label><label
+                        class="wide">Descripción *<textarea id="description" required maxlength="240" rows="3"
+                            placeholder="Ingredientes o detalles de la promoción..."></textarea></label><label
+                        class="wide">URL de imagen (opcional)<input id="image" type="url"
+                            placeholder="https://ejemplo.com/foto.jpg"></label><label class="check wide"><input
+                            type="checkbox" id="active" checked> Mostrar este producto en la página principal</label>
+                </div>
+                <div class="form-actions"><button class="primary" type="submit" id="saveBtn">Guardar
+                        producto</button><button class="secondary" type="button" id="resetBtn">Cancelar</button></div>
+            </form>
+        </section>
+        <div class="bottom-note">D'PAICOOS · Panel administrativo para presentación académica · HTML, CSS y JavaScript
+        </div>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

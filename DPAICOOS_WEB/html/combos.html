@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="D'PAICOOS: disfruta sabores inolvidables, promociones y pedidos en línea.">
+    <title>D'PAICOOS | El sabor que te hace volver</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="../css/styles.css">
+
+<style>
+.page-inicio main > section:not(#inicio):not(.features), .page-inicio footer { }
+.page-nosotros main > section:not(#nosotros):not(.features):not(.testimonials), .page-nosotros footer { }
+.page-carta main > section:not(#carta), .page-combos main > section:not(#combos), .page-reservas main > section:not(#reservas), .page-contacto main > section {display:none!important;}
+.page-inicio main > section:not(#inicio):not(.features):not(#carta):not(#combos):not(#nosotros):not(.testimonials):not(#reservas){display:none!important;}
+.page-inicio main > section#carta, .page-inicio main > section#combos, .page-inicio main > section#nosotros, .page-inicio main > section.testimonials, .page-inicio main > section#reservas {display:none!important;}
+.page-nosotros main > section#inicio, .page-nosotros main > section#carta, .page-nosotros main > section#combos, .page-nosotros main > section#reservas {display:none!important;}
+.page-nosotros main > section.features {display:none!important;}
+.page-carta main > section.features, .page-combos main > section.features, .page-reservas main > section.features {display:none!important;}
+.page-contacto footer {display:block;}
+</style>
+</head>
+
+<body class="page-combos">
+    <div class="topbar">🔥 Sabor irresistible, momentos inolvidables · ¡Haz tu pedido hoy!</div>
+    <header class="header"><a href="index.html" class="logo">D'<span>PAICOOS</span><small>RESTAURANTE</small></a><button
+            class="mobile-toggle" id="toggle" aria-label="Abrir menú">☰</button>
+        <nav id="nav"><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="carta.html">Nuestra carta</a><a
+                href="combos.html">Combos</a><a href="reservas.html">Reservas</a><a
+                href="login.html">Iniciar sesión</a></nav><button class="cart-button" id="cartButton"
+            aria-label="Abrir carrito">🛒 <span id="count">0</span></button>
+    </header>
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-copy"><span class="eyebrow">✦ BIENVENIDOS A D'PAICOOS ✦</span>
+                <h1>¡EL SABOR QUE <em>TE HACE VOLVER!</em></h1>
+                <p>Comida deliciosa, ingredientes frescos y el toque especial que convierte cada bocado en una
+                    experiencia única.</p>
+                <div class="actions"><a href="carta.html" class="btn yellow">Explorar la carta →</a><a href="combos.html"
+                        class="btn outline">Ver promociones</a></div>
+                <div class="hero-stats">
+                    <div><b>100%</b><small>Sabor y calidad</small></div>
+                    <div><b>+6</b><small>Especialidades</small></div>
+                    <div><b>❤</b><small>Hecho con pasión</small></div>
+                </div>
+            </div>
+            <div class="hero-photo"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=85"
+                    alt="Hamburguesa con ingredientes frescos">
+                <div class="floating">🔥 ¡Pruébalo hoy!</div>
+            </div>
+        </section>
+        <section class="features">
+            <div>🍔 <strong>Sabor auténtico</strong><span>Preparado al momento</span></div>
+            <div>🥬 <strong>Ingredientes frescos</strong><span>Calidad en cada plato</span></div>
+            <div>⚡ <strong>Atención rápida</strong><span>Para disfrutar más</span></div>
+            <div>⭐ <strong>Experiencia única</strong><span>Momentos para compartir</span></div>
+        </section>
+        <section class="section" id="carta">
+            <div class="section-heading"><span class="eyebrow red">NUESTRAS ESPECIALIDADES</span>
+                <h2>Una carta llena de <em>sabor</em></h2>
+                <p>Elige tu favorito y agrégalo a tu pedido.</p>
+            </div>
+            <div class="filters" id="filters"></div>
+            <div class="products" id="products"></div>
+            <p class="demo-note">* Los precios y productos son referenciales para esta demostración.</p>
+        </section>
+        <section class="promo" id="combos">
+            <div class="promo-text"><span class="eyebrow">OFERTAS ESPECIALES</span>
+                <h2>COMBOS PARA <em>COMPARTIR</em></h2>
+                <p>Porque los mejores momentos se disfrutan con buena comida y buena compañía.</p>
+                <div id="promoList"></div>
+            </div><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000&q=85"
+                alt="Pizza especial">
+        </section>
+        <section class="section about" id="nosotros">
+            <div class="about-img"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=85"
+                    alt="Ambiente de restaurante"></div>
+            <div><span class="eyebrow red">CONÓCENOS</span>
+                <h2>Pasión por la <em>buena comida</em></h2>
+                <p>En D'PAICOOS queremos que cada visita sea especial. Nuestra propuesta combina sabores que te
+                    encantan, atención cercana y platos preparados con dedicación.</p>
+                <p>Ven con amigos, familia o esa persona especial. Siempre habrá algo delicioso esperándote.</p><a
+                    class="btn dark" href="reservas.html">Reserva tu mesa →</a>
+            </div>
+        </section>
+        <section class="section testimonials">
+            <div class="section-heading"><span class="eyebrow red">LO QUE NOS INSPIRA</span>
+                <h2>Momentos que dejan <em>huella</em></h2>
+            </div>
+            <div class="review-grid">
+                <article>
+                    <div>★★★★★</div>
+                    <p>“Un lugar ideal para disfrutar una hamburguesa con amigos.”</p><strong>Experiencia de
+                        ejemplo</strong>
+                </article>
+                <article>
+                    <div>★★★★★</div>
+                    <p>“Variedad, buen ambiente y sabores para compartir.”</p><strong>Experiencia de ejemplo</strong>
+                </article>
+                <article>
+                    <div>★★★★★</div>
+                    <p>“Los combos son perfectos para una salida en familia.”</p><strong>Experiencia de ejemplo</strong>
+                </article>
+            </div>
+            <p class="demo-note">* Comentarios ilustrativos, no reseñas verificadas.</p>
+        </section>
+        <section class="reservation" id="reservas">
+            <div><span class="eyebrow">TE ESPERAMOS</span>
+                <h2>Reserva una <em>mesa</em></h2>
+                <p>Completa los datos para preparar un mensaje de reserva por WhatsApp.</p>
+            </div>
+            <form id="reservationForm"><label>Nombre completo<input id="resName" required
+                        placeholder="Tu nombre"></label><label>Fecha<input id="resDate" type="date"
+                        required></label><label>Hora<input id="resTime" type="time"
+                        required></label><label>Personas<select id="resPeople">
+                        <option>1</option>
+                        <option selected>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                    </select></label><button class="btn yellow" type="submit">Solicitar reserva
+                    →</button><small>Configura el número de WhatsApp en script.js para enviar la solicitud.</small>
+            </form>
+        </section>
+    </main>
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div>
+                <div class="logo">D'<span>PAICOOS</span><small>RESTAURANTE</small></div>
+                <p>¡El sabor que te hace volver!</p>
+            </div>
+            <div>
+                <h3>Explora</h3><a href="index.html">Inicio</a><a href="carta.html">Carta</a><a href="combos.html">Combos</a><a
+                    href="reservas.html">Reservas</a>
+            </div>
+            <div>
+                <h3>Contacto</h3>
+                <p>📍 satelie h 11</p>
+                <p>📞 +51 933 820 415</p>
+                <p>🕒 martes a domingo: 12:00 PM - 10:00 PM</p>
+            </div>
+        </div>
+        <div class="copyright">© 2026 D'PAICOOS<a href="login.html"
+                style="color:#ffcb22">Acceso al sistema</a></div>
+    </footer>
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Carrito de compras">
+        <div class="drawer-head">
+            <h2>🛒 Tu pedido</h2><button id="closeCart" aria-label="Cerrar">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="drawer-foot">
+            <div class="total">Total <strong id="total">S/ 0.00</strong></div><button class="btn yellow"
+                id="checkout">Pedir por WhatsApp →</button><small>Los pedidos seran registrados</small>
+        </div>
+    </aside>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
